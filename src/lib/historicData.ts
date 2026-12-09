@@ -7011,4 +7011,4 @@ export const historicAttendance = [
     "date": "2026-11-29",
     "name": "OKWEDI EMMANUEL"
   }
-];
+].filter((record) => record.date < '2026-08-04');
