@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '../../lib/utils';
 
 export function Card({ className, children }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("rounded-xl border border-gray-200 bg-white text-gray-950 shadow-sm", className)}>{children}</div>;
+  return <div className={cn("faith-card rounded-2xl border bg-white text-slate-950", className)}>{children}</div>;
 }
 
 export function CardHeader({ className, children }: React.HTMLAttributes<HTMLDivElement>) {

@@ -60,61 +60,66 @@ export default function AdminDashboard() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight">Dashboard Overview</h2>
-        <p className="text-slate-500">Welcome! Here is the attendance summary for today.</p>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p className="faith-kicker text-xs font-bold uppercase text-emerald-600">FaithTrack overview</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">Good morning, admin.</h2>
+          <p className="mt-1 text-slate-500">Here is your attendance summary for today.</p>
+        </div>
+        <div className="rounded-full border border-emerald-100 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700">Live attendance data</div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        <Card className="border-0">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 p-5 pb-3">
             <CardTitle className="text-sm font-medium">Total Students</CardTitle>
-            <Users className="h-4 w-4 text-slate-500" />
+            <div className="rounded-xl bg-slate-100 p-2"><Users className="h-4 w-4 text-slate-600" /></div>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{students.length}</div>
+          <CardContent className="p-5 pt-0">
+            <div className="text-4xl font-bold tracking-tight text-slate-950">{students.length}</div>
             <p className="text-xs text-slate-500">Registered in system</p>
           </CardContent>
         </Card>
         
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        <Card className="border-0">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 p-5 pb-3">
             <CardTitle className="text-sm font-medium">Chapel Today</CardTitle>
-            <BookOpen className="h-4 w-4 text-blue-500" />
+            <div className="rounded-xl bg-blue-50 p-2"><BookOpen className="h-4 w-4 text-blue-600" /></div>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{chapelToday.length}</div>
+          <CardContent className="p-5 pt-0">
+            <div className="text-4xl font-bold tracking-tight text-slate-950">{chapelToday.length}</div>
             <p className="text-xs text-slate-500">Check-ins recorded</p>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        <Card className="border-0">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 p-5 pb-3">
             <CardTitle className="text-sm font-medium">Devotion Today</CardTitle>
-            <Clock className="h-4 w-4 text-emerald-500" />
+            <div className="rounded-xl bg-emerald-50 p-2"><Clock className="h-4 w-4 text-emerald-600" /></div>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{devotionToday.length}</div>
+          <CardContent className="p-5 pt-0">
+            <div className="text-4xl font-bold tracking-tight text-slate-950">{devotionToday.length}</div>
             <p className="text-xs text-slate-500">Check-ins recorded</p>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        <Card className="border-0">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 p-5 pb-3">
             <CardTitle className="text-sm font-medium">School Today</CardTitle>
-            <GraduationCap className="h-4 w-4 text-blue-500" />
+            <div className="rounded-xl bg-amber-50 p-2"><GraduationCap className="h-4 w-4 text-amber-600" /></div>
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{schoolToday.length}</div>
+          <CardContent className="p-5 pt-0">
+            <div className="text-4xl font-bold tracking-tight text-slate-950">{schoolToday.length}</div>
             <p className="text-xs text-slate-500">Check-ins recorded</p>
           </CardContent>
         </Card>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-4">
-          <CardHeader>
+        <Card className="col-span-4 border-0">
+          <CardHeader className="p-5">
             <CardTitle>Attendance Trends (This Week)</CardTitle>
+            <p className="text-sm text-slate-500">A seven-day view across all sessions</p>
           </CardHeader>
           <CardContent className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -132,9 +137,9 @@ export default function AdminDashboard() {
         </Card>
         
         <div className="col-span-3 space-y-4">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-emerald-600">🏆 Top Devotion Attendee</CardTitle>
+          <Card className="border-0">
+            <CardHeader className="p-5 pb-2">
+              <CardTitle className="text-sm font-medium text-emerald-700">Top Devotion Attendee</CardTitle>
             </CardHeader>
             <CardContent>
               {topDevotionStudent ? (
@@ -153,8 +158,8 @@ export default function AdminDashboard() {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
+          <Card className="border-0">
+            <CardHeader className="p-5 pb-3">
               <CardTitle>Recent Check-Ins</CardTitle>
             </CardHeader>
             <CardContent>
@@ -184,7 +189,7 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      <Card className="col-span-full">
+      <Card className="col-span-full border-0">
         <CardHeader className="flex flex-row items-center justify-between pb-2 border-b border-slate-100">
           <div>
             <CardTitle className="text-lg font-bold text-slate-800">Registered Students Directory</CardTitle>

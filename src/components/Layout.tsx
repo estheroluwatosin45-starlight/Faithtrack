@@ -116,18 +116,21 @@ export function Navbar() {
   ];
 
   return (
-    <div className="sticky top-4 z-50 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-      <nav className="border border-white/50 bg-white/50 backdrop-blur-2xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] rounded-2xl overflow-hidden">
+    <div className="sticky top-3 z-50 px-4 pt-3 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <nav className="faith-nav border border-white/70 backdrop-blur-2xl rounded-[1.5rem] overflow-hidden">
         <div className="px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 justify-between items-center">
             {/* Logo */}
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 text-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-lg shadow-emerald-900/15">
                 <Church className="h-6 w-6" />
               </div>
-              <Link href="/" className="text-xl font-bold tracking-tight text-gray-900">
-                Vessel of His Mercy
-              </Link>
+              <div>
+                <Link href="/" className="text-xl font-bold tracking-tight text-slate-950">
+                  FaithTrack
+                </Link>
+                <p className="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400 sm:block">Vessel of His Mercy</p>
+              </div>
             </div>
             
             {/* Desktop Main Links */}
@@ -139,7 +142,7 @@ export function Navbar() {
                     key={link.path}
                     href={link.path}
                     className={`flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                      pathname === link.path ? 'bg-blue-600/10 text-blue-700 shadow-sm' : 'text-gray-700 hover:bg-white/60 hover:text-blue-600'
+                      pathname === link.path ? 'bg-emerald-50 text-emerald-700 shadow-sm' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950'
                     }`}
                   >
                     <Icon className="h-4 w-4 mr-2" />
@@ -149,18 +152,23 @@ export function Navbar() {
               })}
             </div>
 
+            <div className="hidden xl:flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600">
+              {isOffline ? <WifiOff className="h-3.5 w-3.5 text-amber-500" /> : <Wifi className="h-3.5 w-3.5 text-emerald-600" />}
+              {isOffline ? 'Offline' : 'Live'}
+            </div>
+
             {/* Desktop Sub Links */}
             <div className="hidden md:flex items-center space-x-4">
               <div className="flex flex-col items-end border-l border-gray-200 pl-4 space-y-1">
                 <div className="flex items-center space-x-2">
-                  <span className="text-[10px] font-bold tracking-wider uppercase text-gray-400 w-16 text-right">Check In</span>
+                    <span className="text-[10px] font-bold tracking-wider uppercase text-slate-400 w-16 text-right">Check In</span>
                   <div className="flex space-x-1">
                     {checkinLinks.map((link) => (
                       <Link
                         key={link.path}
                         href={link.path}
                         className={`text-xs font-medium px-2.5 py-1 rounded-md transition-colors ${
-                          pathname === link.path ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                          pathname === link.path ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                         }`}
                       >
                         {link.name}
@@ -169,14 +177,14 @@ export function Navbar() {
                   </div>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <span className="text-[10px] font-bold tracking-wider uppercase text-gray-400 w-16 text-right">Records</span>
+                    <span className="text-[10px] font-bold tracking-wider uppercase text-slate-400 w-16 text-right">Records</span>
                   <div className="flex space-x-1">
                     {recordLinks.map((link) => (
                       <Link
                         key={link.path}
                         href={link.path}
                         className={`text-xs font-medium px-2.5 py-1 rounded-md transition-colors ${
-                          pathname === link.path ? 'bg-purple-100 text-purple-700' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                          pathname === link.path ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                         }`}
                       >
                         {link.name}
@@ -259,7 +267,7 @@ export function Navbar() {
                     href={link.path}
                     onClick={() => setIsOpen(false)}
                     className={`flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
-                      pathname === link.path ? 'bg-blue-600/10 text-blue-700 shadow-sm' : 'text-gray-700 hover:bg-gray-50'
+                      pathname === link.path ? 'bg-emerald-50 text-emerald-700 shadow-sm' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <Icon className="h-5 w-5 mr-3" />
@@ -279,7 +287,7 @@ export function Navbar() {
                     href={link.path}
                     onClick={() => setIsOpen(false)}
                     className={`text-center text-xs font-medium py-2 rounded-lg transition-colors ${
-                      pathname === link.path ? 'bg-green-600 text-white shadow-sm' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                      pathname === link.path ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                     }`}
                   >
                     {link.name}
@@ -298,7 +306,7 @@ export function Navbar() {
                     href={link.path}
                     onClick={() => setIsOpen(false)}
                     className={`text-center text-xs font-medium py-2 rounded-lg transition-colors ${
-                      pathname === link.path ? 'bg-purple-600 text-white shadow-sm' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                      pathname === link.path ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                     }`}
                   >
                     {link.name}
@@ -327,14 +335,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-sky-50 flex flex-col font-sans">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top_right,_rgba(15,159,110,0.08),_transparent_32%),#f5f8fb] flex flex-col font-sans">
       <Navbar />
       <main className={`flex-1 ${!isHome ? 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 w-full' : ''}`}>
         {children}
       </main>
-      <footer className="border-t border-gray-200 bg-white py-8 mt-12">
+      <footer className="border-t border-slate-200/80 bg-white/80 py-8 mt-12">
         <div className="mx-auto max-w-7xl px-4 text-center text-sm text-gray-500">
-          <p>&copy; {new Date().getFullYear()} Vessel of His Mercy. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} FaithTrack &bull; Vessel of His Mercy</p>
         </div>
       </footer>
     </div>
