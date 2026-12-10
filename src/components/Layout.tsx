@@ -176,7 +176,7 @@ export function Navbar() {
                     ))}
                   </div>
                 </div>
-                <div className="flex items-center space-x-2">
+                <div className="hidden items-center space-x-2">
                     <span className="text-[10px] font-bold tracking-wider uppercase text-slate-400 w-16 text-right">Records</span>
                   <div className="flex space-x-1">
                     {recordLinks.map((link) => (
@@ -297,7 +297,7 @@ export function Navbar() {
             </div>
 
             {/* Records */}
-            <div className="space-y-2">
+            <div className="hidden space-y-2">
               <div className="text-xs font-bold tracking-wider uppercase text-gray-400 px-3 mb-2">Attendance Records</div>
               <div className="grid grid-cols-3 gap-2 px-3">
                 {recordLinks.map((link) => (

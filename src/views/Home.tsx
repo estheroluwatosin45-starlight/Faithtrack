@@ -2,48 +2,14 @@ import { Button } from '../components/ui/Button';
 import { Card, CardContent } from '../components/ui/Card';
 import { ShieldCheck, BookOpen, Clock, CalendarCheck, GraduationCap, Search } from 'lucide-react';
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
-import { db } from '../lib/db';
+import { useState } from 'react';
 import { AttendanceRecord } from '../types';
-import { Input } from '../components/ui/Input';
-import { formatLagos, getLagosTodayStr } from '../lib/dateUtils';
+import { formatLagos } from '../lib/dateUtils';
 
 export default function Home() {
-  const [records, setRecords] = useState<AttendanceRecord[]>([]);
+  const records: AttendanceRecord[] = [];
   const [searchTerm, setSearchTerm] = useState('');
-
-  useEffect(() => {
-    db.getAttendance().then(allRecords => {
-      allRecords.sort((a, b) => new Date(b.check_in_time).getTime() - new Date(a.check_in_time).getTime());
-      setRecords(allRecords);
-    }).catch(err => console.error(err));
-  }, []);
-
-  const filtered = searchTerm
-    ? records.filter(r => {
-        const terms = searchTerm.toLowerCase().trim().split(/\s+/);
-        const dateStrFormatted = formatLagos(new Date(r.check_in_time), 'MMMM d yyyy').toLowerCase();
-        const dateStrISO = r.attendance_date.toLowerCase();
-        const typeStr = r.type.toLowerCase();
-        const statusStr = r.status.toLowerCase();
-        const nameStr = r.student_name.toLowerCase();
-        const matricStr = (r.matric_number || '').toLowerCase();
-        const deptStr = r.department.toLowerCase();
-
-        return terms.every(term => {
-          // Normalize ordinals (e.g. "12th" -> "12")
-          const cleanTerm = term.replace(/(\d+)(st|nd|rd|th)/, '$1');
-          
-          return nameStr.includes(cleanTerm) || 
-                 matricStr.includes(cleanTerm) ||
-                 deptStr.includes(cleanTerm) ||
-                 typeStr.includes(cleanTerm) ||
-                 statusStr.includes(cleanTerm) ||
-                 dateStrFormatted.includes(cleanTerm) ||
-                 dateStrISO.includes(cleanTerm);
-        });
-      })
-    : records.slice(0, 50); // Show top 50 recent records when not searching
+  const filtered: AttendanceRecord[] = [];
 
   return (
     <div className="-mt-3">
@@ -72,16 +38,33 @@ export default function Home() {
               <Button size="lg" className="rounded-full border border-white/20 bg-white/10 px-8 text-white hover:bg-white/20 w-full sm:w-auto">Chapel Check-in</Button>
             </Link>
           </div>
-          <div className="mt-4 flex justify-center">
-            <a href="#recent-checkins">
-              <Button variant="ghost" size="lg" className="rounded-full px-8 text-emerald-100 hover:bg-white/10 hover:text-white w-full sm:w-auto">View Recent Check-ins <span className="ml-2">↓</span></Button>
-            </a>
-          </div>
+        </div>
+      </section>
+
+      <section className="py-14 sm:py-16">
+        <div className="mx-auto max-w-5xl px-6 lg:px-8">
+          <Card className="border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-teal-50 shadow-none">
+            <CardContent className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
+                  <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-lg font-semibold text-slate-950">Attendance is private</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">Check-in confirmations stay with you. Attendance lists and reports are available only in the staff area.</p>
+                </div>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-emerald-700">
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                Protected records
+              </span>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
       {/* Public Attendance Records Section */}
-      <section id="recent-checkins" className="py-16">
+      <section id="recent-checkins" className="hidden" aria-hidden="true">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl lg:text-center mb-12">
             <p className="faith-kicker text-xs font-bold uppercase text-emerald-600">Live activity</p>
