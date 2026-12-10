@@ -104,15 +104,11 @@ export function Navbar() {
   ];
 
   const checkinLinks = [
-    { name: 'School', path: '/school' },
     { name: 'Devotion', path: '/devotion' },
-    { name: 'Chapel', path: '/chapel' },
   ];
 
   const recordLinks = [
-    { name: 'School', path: '/records/school' },
     { name: 'Devotion', path: '/records/devotion' },
-    { name: 'Chapel', path: '/records/chapel' },
   ];
 
   return (
@@ -323,7 +319,7 @@ export function Navbar() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isHome = pathname === '/' || pathname === '/school' || pathname === '/devotion' || pathname === '/chapel';
+  const isHome = pathname === '/' || pathname === '/devotion';
   
   useEffect(() => {
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {

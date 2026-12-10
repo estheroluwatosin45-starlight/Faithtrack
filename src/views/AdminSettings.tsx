@@ -43,26 +43,10 @@ export default function AdminSettings() {
           <CardContent>
             <form onSubmit={handleSave} className="space-y-4">
               <div className="space-y-2">
-                <h3 className="font-semibold text-slate-700">Chapel Services</h3>
-                <div className="grid grid-cols-2 gap-4 pb-4">
-                  <Input type="time" label="Start Time" value={settings.chapelStartTime} onChange={e => setSettings({...settings, chapelStartTime: e.target.value})} required />
-                  <Input type="time" label="Late Mark Threshold" value={settings.chapelLateTime} onChange={e => setSettings({...settings, chapelLateTime: e.target.value})} required />
-                </div>
-              </div>
-
-              <div className="space-y-2">
                 <h3 className="font-semibold text-slate-700">Morning Devotion</h3>
                 <div className="grid grid-cols-2 gap-4 pb-4">
                   <Input type="time" label="Start Time" value={settings.devotionStartTime} onChange={e => setSettings({...settings, devotionStartTime: e.target.value})} required />
                   <Input type="time" label="Late Mark Threshold" value={settings.devotionLateTime} onChange={e => setSettings({...settings, devotionLateTime: e.target.value})} required />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <h3 className="font-semibold text-slate-700">School Attendance</h3>
-                <div className="grid grid-cols-2 gap-4 pb-4">
-                  <Input type="time" label="Start Time" value={settings.schoolStartTime} onChange={e => setSettings({...settings, schoolStartTime: e.target.value})} required />
-                  <Input type="time" label="Late Mark Threshold" value={settings.schoolLateTime} onChange={e => setSettings({...settings, schoolLateTime: e.target.value})} required />
                 </div>
               </div>
 

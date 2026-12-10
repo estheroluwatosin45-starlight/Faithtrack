@@ -1,5 +1,5 @@
-"use client";
-import AdminRecords from '../../../views/AdminRecords';
+import { redirect } from 'next/navigation';
+
 export default function SchoolRecordsPage() {
-  return <AdminRecords type="School" />;
+  redirect('/records/devotion');
 }

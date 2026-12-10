@@ -7,7 +7,7 @@ import { Button } from '../components/ui/Button';
 import { formatLagos, getLagosTodayStr } from '../lib/dateUtils';
 import { Folder, FolderOpen, ChevronDown, ChevronRight, Users, Clock, Calendar } from 'lucide-react';
 
-export default function AdminRecords({ type = 'All' }: { type?: 'All' | 'Chapel' | 'Devotion' | 'School' }) {
+export default function AdminRecords({ type = 'Devotion' }: { type?: 'Devotion' }) {
   const [records, setRecords] = useState<AttendanceRecord[]>([]);
   const [search, setSearch] = useState('');
   
@@ -20,16 +20,14 @@ export default function AdminRecords({ type = 'All' }: { type?: 'All' | 'Chapel'
   const [formData, setFormData] = useState({
     matric_number: '',
     level: '200L',
-    type: type === 'All' ? 'Chapel' : type,
+    type: 'Devotion',
     status: 'Present' as 'Present' | 'Late' | 'Absent' | 'Early'
   });
 
   const fetchRecords = async () => {
     try {
       let data = await db.getAttendance();
-      if (type !== 'All') {
-        data = data.filter(r => r.type === type);
-      }
+      data = data.filter(r => r.type === 'Devotion');
       setRecords(data.sort((a, b) => new Date(b.check_in_time).getTime() - new Date(a.check_in_time).getTime()));
     } catch (err) {
       console.error(err);
@@ -45,7 +43,7 @@ export default function AdminRecords({ type = 'All' }: { type?: 'All' | 'Chapel'
   useEffect(() => {
     fetchRecords();
     db.getStudents().then(setStudents).catch(err => console.error(err));
-    setFormData(prev => ({ ...prev, type: type === 'All' ? 'Chapel' : type }));
+    setFormData(prev => ({ ...prev, type: 'Devotion' }));
   }, [type]);
 
   const handleAddRecord = async (e: React.FormEvent) => {
@@ -100,7 +98,7 @@ export default function AdminRecords({ type = 'All' }: { type?: 'All' | 'Chapel'
       level: student.level,
       attendance_date: todayStr,
       status: formData.status,
-      type: formData.type as 'Chapel' | 'Devotion' | 'School',
+       type: 'Devotion',
     });
     
     // Refresh records list
@@ -225,17 +223,10 @@ export default function AdminRecords({ type = 'All' }: { type?: 'All' | 'Chapel'
               </div>
               
               <div className="flex-1 w-full space-y-1">
-                <label className="block text-sm font-medium text-slate-700">Type</label>
-                <select 
-                  className="flex h-10 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  value={formData.type}
-                  onChange={e => setFormData({...formData, type: e.target.value as any})}
-                  required
-                >
-                  <option value="Chapel">Chapel</option>
-                  <option value="Devotion">Morning Devotion</option>
-                  <option value="School">School Start</option>
-                </select>
+                <label className="block text-sm font-medium text-slate-700">Session</label>
+                <div className="flex h-10 items-center rounded-md border border-emerald-200 bg-emerald-50 px-3 text-sm font-medium text-emerald-800">
+                  Morning Devotion
+                </div>
               </div>
 
               <div className="flex-1 w-full space-y-1">

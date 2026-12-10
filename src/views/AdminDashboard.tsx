@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card';
-import { Users, BookOpen, Clock, AlertCircle, GraduationCap } from 'lucide-react';
+import { Users, Clock } from 'lucide-react';
 import { db } from '../lib/db';
 import { AttendanceRecord, Student } from '../types';
 import { formatLagos, getLagosTodayStr } from '../lib/dateUtils';
@@ -22,9 +22,7 @@ export default function AdminDashboard() {
   }, []);
 
   const today = getLagosTodayStr();
-  const chapelToday = attendance.filter(a => a.type === 'Chapel' && a.attendance_date === today);
   const devotionToday = attendance.filter(a => a.type === 'Devotion' && a.attendance_date === today);
-  const schoolToday = attendance.filter(a => a.type === 'School' && a.attendance_date === today);
 
   // Calculate top attendee for morning devotion
   const devotionRecords = attendance.filter(a => a.type === 'Devotion');
@@ -52,9 +50,7 @@ export default function AdminDashboard() {
     
     return {
       name: dayName,
-      Chapel: attendance.filter(a => a.type === 'Chapel' && a.attendance_date === dateStr).length,
       Devotion: attendance.filter(a => a.type === 'Devotion' && a.attendance_date === dateStr).length,
-      School: attendance.filter(a => a.type === 'School' && a.attendance_date === dateStr).length,
     };
   });
 
@@ -69,7 +65,7 @@ export default function AdminDashboard() {
         <div className="rounded-full border border-emerald-100 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700">Live attendance data</div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-3">
         <Card className="border-0">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 p-5 pb-3">
             <CardTitle className="text-sm font-medium">Total Students</CardTitle>
@@ -83,17 +79,6 @@ export default function AdminDashboard() {
         
         <Card className="border-0">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 p-5 pb-3">
-            <CardTitle className="text-sm font-medium">Chapel Today</CardTitle>
-            <div className="rounded-xl bg-blue-50 p-2"><BookOpen className="h-4 w-4 text-blue-600" /></div>
-          </CardHeader>
-          <CardContent className="p-5 pt-0">
-            <div className="text-4xl font-bold tracking-tight text-slate-950">{chapelToday.length}</div>
-            <p className="text-xs text-slate-500">Check-ins recorded</p>
-          </CardContent>
-        </Card>
-
-        <Card className="border-0">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 p-5 pb-3">
             <CardTitle className="text-sm font-medium">Devotion Today</CardTitle>
             <div className="rounded-xl bg-emerald-50 p-2"><Clock className="h-4 w-4 text-emerald-600" /></div>
           </CardHeader>
@@ -103,23 +88,13 @@ export default function AdminDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="border-0">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 p-5 pb-3">
-            <CardTitle className="text-sm font-medium">School Today</CardTitle>
-            <div className="rounded-xl bg-amber-50 p-2"><GraduationCap className="h-4 w-4 text-amber-600" /></div>
-          </CardHeader>
-          <CardContent className="p-5 pt-0">
-            <div className="text-4xl font-bold tracking-tight text-slate-950">{schoolToday.length}</div>
-            <p className="text-xs text-slate-500">Check-ins recorded</p>
-          </CardContent>
-        </Card>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
         <Card className="col-span-4 border-0">
           <CardHeader className="p-5">
-            <CardTitle>Attendance Trends (This Week)</CardTitle>
-            <p className="text-sm text-slate-500">A seven-day view across all sessions</p>
+            <CardTitle>Devotion trends (this week)</CardTitle>
+            <p className="text-sm text-slate-500">Morning devotion check-ins over the last seven days</p>
           </CardHeader>
           <CardContent className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -128,9 +103,7 @@ export default function AdminDashboard() {
                 <XAxis dataKey="name" axisLine={false} tickLine={false} />
                 <YAxis axisLine={false} tickLine={false} />
                 <RechartsTooltip cursor={{fill: 'transparent'}} />
-                <Bar dataKey="Chapel" fill="#3b82f6" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="Devotion" fill="#10b981" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="School" fill="#facc15" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -164,23 +137,19 @@ export default function AdminDashboard() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {[...attendance].sort((a, b) => new Date(b.check_in_time).getTime() - new Date(a.check_in_time).getTime()).slice(0, 5).map((a) => (
+                {[...attendance].filter(a => a.type === 'Devotion').sort((a, b) => new Date(b.check_in_time).getTime() - new Date(a.check_in_time).getTime()).slice(0, 5).map((a) => (
                   <div key={a.id} className="flex items-center">
-                    <div className={`mr-4 h-2 w-2 rounded-full ${
-                      a.type === 'Chapel' ? 'bg-blue-500' : 
-                      a.type === 'School' ? 'bg-yellow-400' : 
-                      'bg-emerald-500'
-                    }`} />
+                    <div className="mr-4 h-2 w-2 rounded-full bg-emerald-500" />
                     <div className="ml-2 space-y-1">
                       <p className="text-sm font-medium leading-none">{a.student_name}</p>
-                      <p className="text-xs text-slate-500">{a.type}</p>
+                      <p className="text-xs text-slate-500">Morning devotion</p>
                     </div>
                     <div className="ml-auto text-xs text-slate-500 font-medium">
                       {formatLagos(new Date(a.check_in_time), 'hh:mm:ss a')}
                     </div>
                   </div>
                 ))}
-                {attendance.length === 0 && (
+                {devotionRecords.length === 0 && (
                   <div className="text-sm text-slate-500 text-center py-8">No attendance records yet</div>
                 )}
               </div>

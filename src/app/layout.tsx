@@ -3,7 +3,7 @@ import '../index.css';
 
 export const metadata = {
   title: 'Vessel of His Mercy - Faithtrack',
-  description: 'School, Chapel, and Morning Devotion Attendance System',
+  description: 'A private morning devotion attendance system',
 };
 
 export default function RootLayout({

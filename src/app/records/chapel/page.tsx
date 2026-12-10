@@ -1,5 +1,5 @@
-"use client";
-import AdminRecords from '../../../views/AdminRecords';
+import { redirect } from 'next/navigation';
+
 export default function ChapelRecordsPage() {
-  return <AdminRecords type="Chapel" />;
+  redirect('/records/devotion');
 }

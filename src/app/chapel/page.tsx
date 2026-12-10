@@ -1,3 +1,5 @@
-"use client";
-import ChapelAttendance from '../../views/ChapelAttendance';
-export default ChapelAttendance;
+import { redirect } from 'next/navigation';
+
+export default function ChapelPage() {
+  redirect('/devotion');
+}

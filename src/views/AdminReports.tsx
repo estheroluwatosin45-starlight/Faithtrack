@@ -12,9 +12,7 @@ export default function AdminReports() {
   const [searchMatric, setSearchMatric] = useState('');
   const [studentReport, setStudentReport] = useState<{
     student: Student;
-    chapelCount: number;
     devotionCount: number;
-    schoolCount: number;
     total: number;
   } | null>(null);
 
@@ -32,15 +30,11 @@ export default function AdminReports() {
     const search = searchMatric.toLowerCase();
     const student = students.find(s => s.matric_number.toLowerCase() === search || s.full_name.toLowerCase().includes(search));
     if (student) {
-      const records = attendance.filter(a => a.student_id === student.id);
-      const chapelCount = records.filter(a => a.type === 'Chapel').length;
-      const devotionCount = records.filter(a => a.type === 'Devotion').length;
-      const schoolCount = records.filter(a => a.type === 'School').length;
+      const records = attendance.filter(a => a.student_id === student.id && a.type === 'Devotion');
+      const devotionCount = records.length;
       setStudentReport({
         student,
-        chapelCount,
         devotionCount,
-        schoolCount,
         total: records.length
       });
     } else {
@@ -52,7 +46,7 @@ export default function AdminReports() {
   return (
     <div className="space-y-6">
       <div className="bg-white p-4 rounded-lg border border-slate-200">
-        <h2 className="text-xl font-bold tracking-tight">System Reports</h2>
+        <h2 className="text-xl font-bold tracking-tight">Devotion Reports</h2>
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
@@ -81,18 +75,10 @@ export default function AdminReports() {
                   <p className="text-slate-500 text-sm">{studentReport.student.matric_number} • {studentReport.student.department}</p>
                 </div>
 
-                <dl className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-white p-4 border border-slate-200 rounded-lg shadow-sm">
-                    <dt className="text-sm font-medium text-slate-500">Total School</dt>
-                    <dd className="mt-1 text-3xl font-semibold tracking-tight text-blue-600">{studentReport.schoolCount}</dd>
-                  </div>
-                  <div className="bg-white p-4 border border-slate-200 rounded-lg shadow-sm">
-                    <dt className="text-sm font-medium text-slate-500">Total Chapel</dt>
-                    <dd className="mt-1 text-3xl font-semibold tracking-tight text-blue-600">{studentReport.chapelCount}</dd>
-                  </div>
-                  <div className="bg-white p-4 border border-slate-200 rounded-lg shadow-sm">
-                    <dt className="text-sm font-medium text-slate-500">Total Devotion</dt>
-                    <dd className="mt-1 text-3xl font-semibold tracking-tight text-emerald-600">{studentReport.devotionCount}</dd>
+                <dl className="grid grid-cols-1 gap-4">
+                  <div className="bg-emerald-50 p-4 border border-emerald-100 rounded-lg shadow-sm">
+                    <dt className="text-sm font-medium text-emerald-700">Morning devotion check-ins</dt>
+                    <dd className="mt-1 text-3xl font-semibold tracking-tight text-emerald-700">{studentReport.devotionCount}</dd>
                   </div>
                 </dl>
               </div>
@@ -106,8 +92,8 @@ export default function AdminReports() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="bg-slate-50 p-4 border border-slate-200 rounded-lg">
-              <div className="text-sm font-medium text-slate-500">Total Database Records</div>
-              <div className="mt-2 text-3xl font-semibold">{attendance.length} <span className="text-sm font-normal text-slate-500">check-ins</span></div>
+              <div className="text-sm font-medium text-slate-500">Total devotion records</div>
+              <div className="mt-2 text-3xl font-semibold">{attendance.filter(record => record.type === 'Devotion').length} <span className="text-sm font-normal text-slate-500">check-ins</span></div>
             </div>
             
             <div className="grid grid-cols-2 gap-4">
