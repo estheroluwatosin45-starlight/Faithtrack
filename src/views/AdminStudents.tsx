@@ -541,7 +541,6 @@ export default function AdminStudents() {
             <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-4">
               <Input label="Full Name" required value={formData.full_name} onChange={e => setFormData({...formData, full_name: e.target.value})} />
               <Input label="Matric Number" required value={formData.matric_number} onChange={e => handleMatricNumberChange(e.target.value)} />
-              <Input label="Email Address" type="email" required value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
               <Input label="Department" required value={formData.department} onChange={e => setFormData({...formData, department: e.target.value})} />
               <Input label="Faculty" required value={formData.faculty} onChange={e => setFormData({...formData, faculty: e.target.value})} />
               <div>
@@ -586,7 +585,6 @@ export default function AdminStudents() {
                   <th className="px-6 py-3 font-medium">Name</th>
                   <th className="px-6 py-3 font-medium">Department</th>
                   <th className="px-6 py-3 font-medium">Level</th>
-                  <th className="px-6 py-3 font-medium">Email</th>
                   <th className="px-6 py-3 font-medium text-center">Devotion Att.</th>
                   <th className="px-6 py-3 font-medium text-right">Actions</th>
                 </tr>
@@ -603,7 +601,6 @@ export default function AdminStudents() {
                     <td className="px-6 py-4">{student.full_name}</td>
                     <td className="px-6 py-4">{student.department}</td>
                     <td className="px-6 py-4">{student.level}</td>
-                    <td className="px-6 py-4 text-slate-500">{student.email}</td>
                     <td className="px-6 py-4 text-center">
                       <button 
                         type="button" 
