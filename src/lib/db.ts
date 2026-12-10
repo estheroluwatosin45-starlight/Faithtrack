@@ -368,7 +368,12 @@ export const db = {
         },
         body: JSON.stringify(record),
       });
-      if (!res.ok) throw new Error('Failed to save attendance record');
+      if (!res.ok) {
+        const details = await res.json().catch(() => null);
+        const saveError = new Error(details?.error || 'Failed to save attendance record') as Error & { serverError?: boolean };
+        saveError.serverError = true;
+        throw saveError;
+      }
       const saved = await res.json();
       
       const cached = db.getCachedAttendance();
@@ -377,6 +382,9 @@ export const db = {
       
       return saved;
     } catch (err) {
+      if (err && typeof err === 'object' && 'serverError' in err) {
+        throw err;
+      }
       console.warn('Network request failed, queueing attendance offline:', err);
       return db.queueOfflineAttendance(record);
     }

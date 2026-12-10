@@ -54,7 +54,6 @@ export default function DevotionAttendance() {
   
   return (
     <AttendanceForm 
-      type="Devotion"
       title="Morning Devotion Attendance"
       metadata={{
         theme: "Daily Proverbs",

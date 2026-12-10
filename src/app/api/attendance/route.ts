@@ -250,6 +250,22 @@ export async function POST(req: Request) {
       }
     }
 
+    const { data: existingRecord, error: duplicateCheckError } = await supabase
+      .from('ft_attendance_records')
+      .select('id')
+      .eq('student_id', resolvedId)
+      .eq('attendance_date', attendance_date)
+      .eq('type', type)
+      .maybeSingle();
+
+    if (duplicateCheckError) throw duplicateCheckError;
+    if (existingRecord) {
+      return NextResponse.json(
+        { error: 'This student is already marked for this session today.' },
+        { status: 409 }
+      );
+    }
+
     const newRecord = {
       student_id: resolvedId,
       student_name,
