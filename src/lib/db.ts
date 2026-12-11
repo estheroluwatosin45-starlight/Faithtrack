@@ -159,7 +159,12 @@ export const db = {
         },
         body: JSON.stringify(student),
       });
-      if (!res.ok) throw new Error('Failed to save student');
+      if (!res.ok) {
+        const details = await res.json().catch(() => null);
+        const saveError = new Error(details?.error || 'Failed to save student') as Error & { serverError?: boolean };
+        saveError.serverError = true;
+        throw saveError;
+      }
       const saved = await res.json();
       
       const cached = db.getCachedStudents();
@@ -174,6 +179,9 @@ export const db = {
       
       return saved;
     } catch (err) {
+      if (err && typeof err === 'object' && 'serverError' in err) {
+        throw err;
+      }
       console.warn('Network request failed, queueing student offline:', err);
       return db.queueOfflineStudent(student);
     }

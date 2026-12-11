@@ -103,8 +103,8 @@ export async function POST(req: Request) {
       department: dept,
       faculty: fac,
       level: level || '200L',
-      email,
-      phone
+      email: email || '',
+      phone: phone || null
     };
 
     // If a valid ID is provided, include it to trigger an update/upsert

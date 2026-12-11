@@ -52,21 +52,23 @@ export function AttendanceForm({ title, metadata }: AttendanceFormProps) {
       alert('Please provide your full name.');
       return;
     }
-    const newStudent = await db.saveStudent({
-      id: crypto.randomUUID(),
-      created_at: new Date().toISOString(),
-      full_name: newFullName.trim(),
-      department: 'General',
-      faculty: 'General',
-      level: 'N/A',
-      email: '',
-      matric_number: `NAME-${crypto.randomUUID()}`
-    } as Student);
-    setStudent(newStudent);
-    // Proceed to submit attendance in next tick
-    setTimeout(() => {
-      submitAttendanceForStudent(newStudent);
-    }, 0);
+    try {
+      const newStudent = await db.saveStudent({
+        id: crypto.randomUUID(),
+        created_at: new Date().toISOString(),
+        full_name: newFullName.trim(),
+        department: 'General',
+        faculty: 'General',
+        level: 'N/A',
+        email: '',
+        matric_number: `NAME-${crypto.randomUUID()}`
+      } as Student);
+      setStudents(current => [...current, newStudent].sort((a, b) => a.full_name.localeCompare(b.full_name)));
+      setStudent(newStudent);
+      await submitAttendanceForStudent(newStudent);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : 'Unable to add this name. Please try again.');
+    }
   };
 
   const submitAttendanceForStudent = async (targetStudent: Student) => {
